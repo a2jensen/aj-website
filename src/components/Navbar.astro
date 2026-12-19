@@ -1,6 +1,12 @@
+---
+import { getCollection } from 'astro:content';
+
+// Hide the notes link while there are no notes to show
+const hasNotes = (await getCollection('notes')).length > 0;
+---
 <nav id="navbar">
     <a href="/" class="nav-home">home</a>
-	<a href="/notes" class="nav-home nav-notes">notes</a>
+	{hasNotes && <a href="/notes" class="nav-home nav-notes">notes</a>}
     <a href="/projects" class="nav-home">projects</a>
     <a href="/art" class="nav-home">art</a>
 </nav>

@@ -5,26 +5,33 @@ import ProjectsCatalog from '../components/ProjectsCatalog.astro';
 import ExperienceList from '../components/ExperienceList.astro';
 import HomeReads from '../components/HomeReads.astro';
 import PhotographyCatalog from '../components/PhotographyCatalog.astro';
+import { getCollection } from 'astro:content';
+
+// The reads column only appears while there are notes to list
+const hasReads = (await getCollection('notes')).length > 0;
 ---
 <Layout>
 	<HeaderProfile/>
-	<div class="overview">
+	<div class:list={['overview', { 'with-reads': hasReads }]}>
 		<ExperienceList />
-		<HomeReads />
+		{hasReads && <HomeReads />}
 	</div>
 	<ProjectsCatalog />
 	<PhotographyCatalog />
 </Layout>
 
 <style>
-	/* Two equal boxes, wider than .page so the right edge meets the nav */
 	@media screen and (min-width: 601px) {
 		.overview {
+			margin-bottom: 60px;
+		}
+
+		/* Two equal boxes, wider than .page so the right edge meets the nav */
+		.overview.with-reads {
 			display: grid;
 			grid-template-columns: 1fr 1fr;
 			gap: 48px;
 			width: min(calc(100vw - 160px), 1280px);
-			margin-bottom: 60px;
 		}
 	}
 </style>
