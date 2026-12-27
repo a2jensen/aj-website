@@ -1,6 +1,7 @@
 ---
 import Card from './Card.astro';
 import { getCollection } from 'astro:content';
+import profile from '../content/profile.json';
 
 const projects = (await getCollection('projects'))
 	.sort((a, b) => a.data.order - b.data.order)
@@ -26,7 +27,7 @@ while (i < projects.length) {
 
 <section id="projects">
 	<h2>projects</h2>
-	<p class="projects-desc">a mix of my personal + class projects from undergrad</p>
+	<p class="projects-desc">{profile.projectsDescription}</p>
 	<div class="projects-triangle">
 		{rows.map((row) => (
 			<div class="projects-row" style={`grid-template-columns: repeat(${row.length}, 220px);`}>
