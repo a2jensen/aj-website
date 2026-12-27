@@ -1,7 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
-import profile from './data/profile.json';
+import profile from './content/profile.json';
 
 // Optional YouTube embed shared by every collection: the video ID (the part after
 // watch?v=) plus optional start/end times in seconds to play only a clip.
